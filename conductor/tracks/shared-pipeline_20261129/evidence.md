@@ -40,3 +40,12 @@ earlier passing tests therefore do not establish final-head equivalence.
 Fresh execution of the committed suite, installed-wheel checks, independent
 review, hosted/native qualification and source-licence decisions remain explicit
 gates. No passing hosted CI or native performance claim is made.
+
+## Independent source review correction
+
+Review of remote commit 3908df560e583b2d022d287f526873b9c75b85cd identified an
+introduced standalone-environment risk: the downloader's literal python3 child
+could select an interpreter without the installed shared package. The candidate
+now quotes sys.executable for that child and adds an actual synthetic builder
+case with an unusable PATH python3. This new eighth test has not been executed
+because the workspace is unavailable. A fresh eight-test run remains required.

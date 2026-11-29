@@ -132,10 +132,38 @@ class SharedPipelineTests(unittest.TestCase):
         self.assertEqual(raw.call_count, 4)
         self.assertTrue(all(c.args[1].parent == lab / "data/raw/_hermes_fc" for c in raw.call_args_list))
         tokens = shlex.split(command.call_args.args[0])
-        self.assertEqual(tokens[:4], ["cd", str(lab), "&&", "python3"])
+        self.assertEqual(tokens[:4], ["cd", str(lab), "&&", sys.executable])
         self.assertIn(str(lab / "data/splits"), tokens)
         # Preserve the original diagnostic and return behavior; do not claim this is a new failure policy.
         self.assertIn("Dataset pipeline failed with exit code 256", out.getvalue())
+
+    def test_download_builder_uses_parent_interpreter_with_different_path(self):
+        lab = self.work / "standalone lab"
+        (lab / "scripts").mkdir(parents=True)
+        (lab / "scripts/build_dataset.py").write_text(
+            "from hermes_pipeline.build_dataset import main\nraise SystemExit(main())\n")
+        fake_bin = self.work / "bin"
+        fake_bin.mkdir()
+        marker = self.work / "wrong-interpreter"
+        fake_python = fake_bin / "python3"
+        fake_python.write_text(f"#!{sys.executable}\nfrom pathlib import Path\nPath({str(marker)!r}).touch()\nraise SystemExit(99)\n")
+        fake_python.chmod(0o755)
+
+        def synthetic_download(path, max_lines):
+            path.write_text(json.dumps({"messages": [
+                {"role": "user", "content": "q"}, {"role": "assistant", "content": "a"}]}) + "\n")
+            return 1
+
+        with patch.dict(os.environ, self.env | {"PATH": str(fake_bin)}), \
+             patch.object(sys, "argv", ["download", "--profile", "smoke"]), \
+             patch.object(download, "download_hermes3_dataset", side_effect=synthetic_download), \
+             patch.object(download, "download_raw_json", return_value=0), \
+             contextlib.redirect_stdout(io.StringIO()) as out:
+            download.main(repo_dir=lab)
+        self.assertFalse(marker.exists(), "builder used unrelated PATH python3")
+        self.assertTrue((lab / "data/splits/test.jsonl").exists())
+        self.assertEqual(len((lab / "data/splits/test.jsonl").read_text().splitlines()), 1)
+        self.assertIn("=== Split sizes ===", out.getvalue())
 
     def test_download_entrypoint_retains_script_location_contract(self):
         for lab in LABS:

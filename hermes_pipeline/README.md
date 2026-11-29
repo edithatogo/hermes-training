@@ -46,6 +46,8 @@ scripts/build_dataset.py.
 - Training --help and --dry-run defer MLX imports. Real training still seeds MLX
   before model loading and preserves the existing numeric settings.
 - Download root/argument quoting supports spaces and quotes in the lab path.
+  The builder uses the running interpreter so an explicit standalone environment
+  also resolves the installed shared package when PATH points elsewhere.
   Downloads occur only when the operator runs the download command.
 - bakeoff.py still emits stub responses, not model-quality evidence.
 - The downloader retains its original encoded os.system failure diagnostic and

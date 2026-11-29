@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import shlex
+import sys
 from pathlib import Path
 
 def download_raw_file(url, output_path, label="file"):
@@ -173,7 +174,7 @@ def main(repo_dir=None):
 
     # Run the build_dataset pipeline
     print("\n=== Running dataset pipeline ===")
-    command = shlex.join(["python3", "scripts/build_dataset.py", "--input-dir",
+    command = shlex.join([sys.executable, "scripts/build_dataset.py", "--input-dir",
                           str(raw_dir), "--output-dir", str(repo_dir / "data/splits"), "--dedup"])
     ret = os.system(f"cd {shlex.quote(str(repo_dir))} && {command}")
 
