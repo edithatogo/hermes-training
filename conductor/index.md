@@ -9,6 +9,7 @@
 - [Contracts](./contracts.md)
 - [Project Health Score](./health-score.md)
 - [Tracks Registry](./tracks.md)
+- [Shared pipeline consolidation and CLI parity](./tracks/shared-pipeline_20261129/index.md)
 
 ## Track Repos
 

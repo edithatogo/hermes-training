@@ -177,3 +177,10 @@ python3 scripts/check_mem0_model_candidates.py
 ```
 
 See [REPO_MAINTENANCE.md](./REPO_MAINTENANCE.md) before committing or publishing.
+
+## Shared training helper candidate
+
+The [source-only pipeline package](hermes_pipeline/README.md) centralizes identical
+Gemma/LFM2 helpers. Its [Conductor track](conductor/tracks/shared-pipeline_20261129/index.md)
+records provenance, standalone installation, CLI contracts and remaining qualification.
+Accepted submodule pins are unchanged.

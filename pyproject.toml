@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-training-pipeline"
+version = "0.1.0"
+description = "Shared source helpers for Hermes model labs"
+requires-python = ">=3.10"
+dependencies = ["PyYAML", "requests"]
+
+[tool.setuptools]
+packages = ["hermes_pipeline"]
+
+[tool.setuptools.package-data]
+hermes_pipeline = ["PROVENANCE.json"]
