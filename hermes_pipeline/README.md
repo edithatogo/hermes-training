@@ -65,9 +65,11 @@ python scripts/check_conductor_track_consistency.py
 
 Tests use temporary synthetic conversations and mocked downloads, covering
 outputs, deduplication, validation alias, required arguments/errors, config
-paths, download roots, and launcher cwd/env/argv/exit. Native training,
-installed-wheel use outside the checkout and fresh execution on the final
-remote candidate remain open in the [Conductor track](../conductor/tracks/shared-pipeline_20261129/index.md).
+paths, download roots, and launcher cwd/env/argv/exit. The restored-runtime
+receipt in the [Conductor track](../conductor/tracks/shared-pipeline_20261129/index.md)
+records passing exact-source tests and isolated installed-wheel checks. Native
+training/evaluation, hosted contract CI/release ownership, source-licence
+publication decisions and future GUI-action acceptance remain open.
 
 Accepted gitlinks are unchanged. Revert a consumer extraction commit or restore
 the original six helper blobs from the provenance receipt to roll back; no

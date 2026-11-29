@@ -49,3 +49,51 @@ could select an interpreter without the installed shared package. The candidate
 now quotes sys.executable for that child and adds an actual synthetic builder
 case with an unusable PATH python3. This new eighth test has not been executed
 because the workspace is unavailable. A fresh eight-test run remains required.
+
+## Restored-runtime qualification receipt
+
+The runtime was restored. The earlier outage-related execution gaps are
+superseded by this receipt for the exact source revisions below:
+
+- Hub source: `908316bcd467ecec59ae35a1cc974cdf1b50a7fb`.
+- Gemma consumer: `059e64501cad6a03ce80fc19bd16557da48f1130`.
+- LFM2 consumer: `563cc244647c3e8c7afb3e03567809fa06554629`.
+
+Detached worktrees were created from these remote commits, separately from the
+old uncommitted local implementation. On Python 3.12.14, the committed eight-test
+suite passed with both exact lab paths in HERMES_PIPELINE_LABS. This includes
+the real synthetic builder with an unusable PATH python3. The Conductor registry
+consistency check and git diff whitespace check passed.
+
+A clean wheel built with --no-deps --no-build-isolation. SHA256:
+`2c22f3f6f5fd818e12098f5a855b752a53920e5765b76459fb50b8d6214b9d50`.
+Inspection found exactly seven source/provenance files and four dist-info files;
+no shell launcher, dataset, model, benchmark input or other asset was included.
+The wheel was explicitly installed in a new isolated venv with its declared
+dependencies (PyYAML 6.0.4 and requests 2.34.2).
+
+From a separate temporary working directory, Python -I and no PYTHONPATH, 17
+checks passed: installed module location; both consumers' actual split output,
+deduplication and validation alias; missing-input exit 1; train dry-run cwd
+resolution and required-config exit 2; compare dry-run; stub bakeoff output;
+downloader help and invalid-profile exit 2. The package resolved from the venv's
+site-packages, not the source checkout. These checks did not execute a dataset
+download, model load, inference or training operation.
+
+Independent review inspected the three exact remote source revisions, verified
+unchanged canonical blobs, wrappers, immutable pins, package allowlist and
+boundaries, and found no remaining introduced source blocker after the child
+interpreter correction. This is source review and local offline qualification,
+not hosted native or model-quality acceptance.
+
+This evidence update changes only Conductor documentation. Consumer source
+dependencies remain pinned to the tested hub revision; accepted gitlinks stay
+unchanged. Apple Silicon/native readiness and receiving evaluation, hosted
+contract CI/release ownership, source-licence publication decisions and any
+future GUI-action parity acceptance remain open.
+
+The hub and LFM2 Conductor consistency checks pass. Gemma has an unchanged
+pre-existing registry inconsistency in qwen3-smoke_20260520: three unchecked
+health/readiness items under a completed track. It reproduces against original
+main Conductor files. That owner's records are not modified, and the failure
+remains explicitly held for integration.
