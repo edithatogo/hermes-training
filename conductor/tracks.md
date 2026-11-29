@@ -988,3 +988,8 @@ Each track index should surface its spec, plan, and the hub-level requirements/d
 
 ## [~] Track: Qwen3 v4 BFCL Completion-Suffix Runtime Bridge
 *Link: [./tracks/qwen3-v4-bfcl-completion-suffix-runtime-bridge_20260624/](./tracks/qwen3-v4-bfcl-completion-suffix-runtime-bridge_20260624/)*
+
+---
+
+## [~] Track: Shared source pipeline and CLI parity qualification
+*Link: [./tracks/shared-pipeline_20261129/](./tracks/shared-pipeline_20261129/)*
