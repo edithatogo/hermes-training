@@ -615,3 +615,22 @@ Current gaps:
 - `FRAMEWORKS.md`
 - `RUNTIME_TARGETS.md`
 - `NEW_MODEL_WORKFLOW.md`
+
+
+## 2026-12-02 Source-only conflict observer coordination candidate
+
+This is a draft additive infrastructure proposal at hub base `efcc3bc63b9ed75e80c659ac3c81bf6e40b4fb5c`. The existing shared-pipeline PR [#13](https://github.com/edithatogo/hermes-training/pull/13) owns this handoff and the shared Conductor index/registry; this appended observation is a shared-change proposal for that integration lane. Earlier handoff bytes and all hub gitlink pointers are preserved.
+
+The separate cloud source checkouts have these staged two-file observer candidates:
+
+| Nested path | Repository | Unchanged hub gitlink | Observed default head | Prepared observer tree |
+| --- | --- | --- | --- | --- |
+| `gemma4` | `edithatogo/hermes-gemma-lab` | `ea90718581e187f5e0346dd56873f0d1621d118b` | `9bbcd5203513a07c1947174c98f79bbe981ae4e3` | `2d3be63dbc0ce55cfb890a813fad5ed4c5fcc8b6` |
+| `lfm2` | `edithatogo/hermes-lfm2-lab` | `d6a3fc72775871b769160198628c46df266461d1` | `84191d4cdb09bde28abbad3a691a5db962f4a959` | `742f5aa13feb14e68caae644dd14a7ad6d42d4f6` |
+| `ollama-pack` | `edithatogo/hermes-ollama-pack` | `c740e96cb1c6b0fe6be74339c5d9453672df22d5` | `7471597e0b67be0271794edb56637f84c230ac59` | `44ad1d49b3a617ca1ccd37a54a276f908c519d43` |
+
+These observations concern isolated cloud source checkouts. Nested worktrees inside this fresh hub clone are uninitialized; they do not report the state of the maintainer's SSD. No nested commit or pointer update is included. Preserve the documented nested-before-hub publication order if a later task updates pointers.
+
+The hub track-consistency checker passes. The separate Gemma baseline has three unchecked health/readiness tasks in its already-completed Qwen smoke plan; the Ollama baseline lacks metadata for its registered model-runtime qualification track. LFM track consistency and Ollama's seven-case offline JSON self-test pass. These source checks do not establish full hub readiness, model quality, runtime service, measured health, rights or publication approval. Full applicable qualification and receiving-default observer evidence remain open. No model or provider is executed by this proposal.
+
+The scoped plan is [.github/merge-conflict-observer-adoption-20261202.md](.github/merge-conflict-observer-adoption-20261202.md). Do not mark an existing model track complete from this observer receipt.
