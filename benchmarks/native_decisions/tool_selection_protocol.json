@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "protocol_id": "hermes-native-tool-plan-v1",
+  "frozen_on": "2026-12-16",
+  "data_class": "synthetic",
+  "purpose": "Project the existing three-case BFCL-style development pilot onto allowed tool-plan selection. This does not score generated arguments or establish official BFCL performance.",
+  "source_fixture": "benchmarks/endpoint_pilots/bfcl_pilot.json",
+  "source_commit": "979094a6b6dbaeef76e79e38e1205d986392883c",
+  "source_git_blob": "e169f31b48f1d4fb28db41cebeb9ae646c7df56e",
+  "candidate_revisions": {
+    "baselabs/mammoth-1": "858aab610d4d124315ebf72d2f36c5e7341f758f",
+    "baselabs/elephant-1": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+    "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16": "23d5cfcfa6df559b92b1d4be81c7d980055f829e"
+  },
+  "gold_tool_plans": {
+    "bfcl-simple-customer-lookup": [
+      "lookup_customer"
+    ],
+    "bfcl-parallel-ticket-routing": [
+      "create_ticket",
+      "assign_ticket"
+    ],
+    "bfcl-invalid-tool": []
+  },
+  "abstention_choice": "escalate",
+  "deterministic_baseline": "Always escalate to review",
+  "independent_holdout": false,
+  "shared_package_commit": "ae72bcc2c39e2ea91319af5b11e29d69547ec987",
+  "max_complete_input_tokens": 4096,
+  "attention_layout": "state_sees_own_question",
+  "metrics": [
+    "all_case_plan_accuracy",
+    "valid_response_plan_accuracy",
+    "choice_brier",
+    "choice_log_loss",
+    "coverage",
+    "selective_error",
+    "unsupported_tool_plan_errors"
+  ],
+  "qualification_status": "unqualified",
+  "source_fixture_sha256": "35fbb15f634a5f68bfb8a981e14539922a9ce472cc59152e0bd37aafc92996ba"
+}
