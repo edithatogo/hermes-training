@@ -1,0 +1,2 @@
+# Optional native decision recording and offline scoring; no model runtime.
+models-lang-decisions @ git+https://github.com/edithatogo/models_lang.git@ae72bcc2c39e2ea91319af5b11e29d69547ec987

@@ -8,7 +8,7 @@
 - [x] Add regressions against accidental chat and embedding routing.
 - [x] Verify 22 focused offline tests, candidate schema, Conductor consistency,
   all-candidate coverage freshness and runtime action-queue freshness locally.
-- [ ] Record receiving CI.
+- [x] Record receiving CI for enrollment in merged PR #15.
 
 ## Native runtime proof
 
@@ -67,3 +67,7 @@ result is not evidence of model runtime readiness. Generated coverage reports
 retain their original report identifiers and timestamps for deterministic
 regeneration; the three additions remain explicitly blocked on native runtime
 proof. No weights, inference or paid services were used during enrollment.
+
+## 16 December 2026 — executable native consumer
+
+The [tool-plan adapter](../../../benchmarks/native_decisions/README.md) reuses the existing three-case BFCL-style development fixture, frozen by SHA-256, with permitted tool plans and explicit escalation. Export and saved-run scoring use the pinned models_lang package from merged PR #17. Five behavioral tests cover all candidate exports, multi-tool choices, actual usage/confidence, error denominators, frozen inputs and bundle-file provenance. CI also exports an offline bundle and preflight. Actual native GPU inference and held-out acceptance remain open; these task projections do not measure generated tool-call arguments.

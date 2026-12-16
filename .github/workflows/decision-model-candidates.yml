@@ -4,6 +4,11 @@ on:
   pull_request:
     paths:
       - 'MODEL_CANDIDATES.yaml'
+      - 'scripts/native_decision_trial.py'
+      - 'tests/test_native_decision_trial.py'
+      - 'requirements-decision-trials.txt'
+      - 'benchmarks/native_decisions/**'
+      - 'benchmarks/endpoint_pilots/bfcl_pilot.json'
       - 'scripts/check_model_candidates.py'
       - 'scripts/build_runtime_proof_action_queue.py'
       - 'scripts/validate_runtime_proof_action_queue.py'
@@ -19,6 +24,11 @@ on:
     branches: [main]
     paths:
       - 'MODEL_CANDIDATES.yaml'
+      - 'scripts/native_decision_trial.py'
+      - 'tests/test_native_decision_trial.py'
+      - 'requirements-decision-trials.txt'
+      - 'benchmarks/native_decisions/**'
+      - 'benchmarks/endpoint_pilots/bfcl_pilot.json'
       - 'scripts/check_model_candidates.py'
       - 'scripts/build_runtime_proof_action_queue.py'
       - 'scripts/validate_runtime_proof_action_queue.py'
@@ -53,3 +63,10 @@ jobs:
           python3 scripts/check_conductor_track_consistency.py
           python3 scripts/validate_all_candidate_benchmark_coverage.py
           python3 scripts/validate_runtime_proof_action_queue.py
+      - name: Install the pinned shared native decision contract
+        run: python3 -m pip install --no-deps -r requirements-decision-trials.txt
+      - name: Check the frozen native tool-plan adapter offline
+        run: |
+          python3 -m unittest discover -s tests -p test_native_decision_trial.py -v
+          python3 scripts/native_decision_trial.py export --model baselabs/elephant-1 --output "$RUNNER_TEMP/hermes-native-bundle.json"
+          python3 -m models_lang_decisions.runner --bundle "$RUNNER_TEMP/hermes-native-bundle.json" --output "$RUNNER_TEMP/hermes-native-preflight.json"

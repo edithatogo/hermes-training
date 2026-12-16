@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shlex
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -145,8 +146,11 @@ def next_command(item: dict[str, Any], lane: str) -> str:
         return "\n".join(
             [
                 "source scripts/env.sh",
+                "./.venv/bin/python -m pip install --no-deps -r requirements-decision-trials.txt",
                 "./.venv/bin/python scripts/check_model_candidates.py --schema-only",
                 f"# Native decision candidate: {model_id}@{item.get('revision', '<unresolved>')}",
+                f'./.venv/bin/python scripts/native_decision_trial.py export --model {shlex.quote(model_id)} --output "$HERMES_EVAL_ROOT/{slug}-native-bundle.json"',
+                f'./.venv/bin/python -m models_lang_decisions.runner --bundle "$HERMES_EVAL_ROOT/{slug}-native-bundle.json" --output "$HERMES_EVAL_ROOT/{slug}-native-preflight.json"',
                 "# Follow conductor/tracks/decision-model-trials_20261216/plan.md.",
                 "# Qualify the native /v1/systemone runtime before a bounded decision trial.",
             ]
