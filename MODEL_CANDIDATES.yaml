@@ -1,7 +1,8 @@
 # Machine-readable model radar for Hermes-agent model lanes.
 # Update with: python3 scripts/check_model_candidates.py
 
-updated: "2026-06-13"
+updated: "2026-12-16"
+decision_candidate_recheck_20261216: "Publisher revisions verified for Mammoth 27B, Elephant 9B and Nemotron 3.5 Decision 8B BF16. Enrolled for native decision trials; historical candidates were not reverified."
 project_target: "Hermes agents on bleeding-edge local, cloud, retrieval, and specialist-runtime models"
 local_hardware_target: "MacBook Pro M1 Max, 32GB unified memory"
 latest_release_recheck: "2026-06-12: refreshed official/current sources and current Hugging Face search. Verified new open-weight candidates relevant to Hermes work are Hermes 4.3 36B / GGUF, DJLougen/Harmonic-9B and Harmonic-Hermes-9B GGUF packaging plus mradermacher/Harmonic-Hermes-9B-i1-GGUF, Gemma 4 E2B-it and its LiteRT/MLX packaging plus google/gemma-4-E2B-it-qat-q4_0-gguf and google/gemma-4-E2B-it-qat-mobile-transformers, Gemma 4 12B it and its Unsloth GGUF/qat packages plus unsloth/gemma-4-12b-it-GGUF, unsloth/gemma-4-12B-it-qat-GGUF, batiai/gemma-4-12B-it-GGUF, DuoNeural/OpenYourMind-Gemma4-12B-IT-Abliterated-GGUF, and OpenYourMind/gemma-4-12B-it-abliterated-uncensored, Gemma 4 31B-it and its base repo / GGUF packaging plus NVFP4 packaging, Qwen/Qwen3.5-9B, Qwen/Qwen3.5-27B and its GGUF packaging, Qwen/Qwen3.6-27B and its FP8/GGUF/MLX packaging, Qwen/Qwen3-4B-Instruct-2507 and Qwen/Qwen3-4B-Thinking-2507, Qwen/Qwen3-Coder-Next and Qwen/Qwen3-Coder-Next-GGUF, Qwen/Qwen3-Embedding-4B, Qwen/Qwen3-Reranker-4B, Qwen/Qwen3-Embedding-0.6B, Qwen/Qwen3-Reranker-0.6B, Qwen/Qwen3-VL-Embedding-2B, Qwen/Qwen3-VL-Embedding-8B, Qwen/Qwen3-VL-Reranker-8B, aiteza/Qwen3-VL-Embedding-8B-GGUF, mradermacher/Qwen3-VL-Reranker-8B-GGUF, Zeknes/Qwen3-VL-Reranker-8B-MLX-4bit, and mlx-community/Qwen3-VL-Embedding-2B-8bit, jinaai/jina-embeddings-v5-omni-small, jinaai/jina-embeddings-v5-omni-nano, jinaai/jina-embeddings-v5-omni-small-mlx, jinaai/jina-embeddings-v5-omni-nano-mlx, jinaai/jina-embeddings-v5-omni-small-text-matching-mlx, jinaai/jina-embeddings-v5-omni-nano-retrieval-mlx, and onnx-community/jina-embeddings-v5-omni-nano-ONNX, openbmb/MiniCPM-o-4_5 and its GGUF packaging, openbmb/MiniCPM-SALA, openbmb/AgentCPM-Report and AgentCPM-Report-GGUF, openbmb/MiniCPM-V-4.6 and MiniCPM-V-4.6-GGUF plus MiniCPM-V-4.6-GPTQ, openbmb/MiniCPM-V-4.6-Thinking and MiniCPM-V-4.6-Thinking-gguf, Nanbeige/Nanbeige4.1-3B and Nanbeige4.1-3B-GGUF, nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16, nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF, unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF, mlx-community/NVIDIA-Nemotron-3-Nano-4B-OptiQ-4bit, google/diffusiongemma-26B-A4B-it, nvidia/diffusiongemma-26B-A4B-it-NVFP4, mlx-community/diffusiongemma-26B-A4B-it-mxfp4, CohereLabs/command-a-plus-05-2026-w4a4, stepfun-ai/Step-3.7-Flash, DeepSeek-V4-Flash and DeepSeek-V4-Flash-Base, nvidia/Nemotron-Labs-Diffusion-14B, nvidia/Nemotron-Labs-Diffusion-VLM-8B, nex-agi/Nex-N2-mini, nvidia/Nemotron-3.5-Content-Safety, nvidia/nemotron-3.5-asr-streaming-0.6b, nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16, nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4, nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16, nvidia/Qwen3-Nemotron-235B-A22B-GenRM-2603, and nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16. No verified public Qwen3.7 open-weight lane was found in the official search checked for this refresh. Treat the new Gemma 4 E2B-it, 12B/31B, Harmonic-9B/Harmonic-Hermes-9B, Hermes 4.3, Qwen3.4B 2507 releases, Qwen3-Coder-Next, Qwen3-Embedding-4B, Qwen3-Reranker-4B, Qwen3-Embedding-0.6B, Qwen3-Reranker-0.6B, Qwen3-VL Embedding/Reranker and their packaging lanes, Jina v5 omni multimodal retrieval family and packaging lanes, Qwen3.5-9B, Qwen3.5-27B, Qwen3.6-27B, MiniCPM-o 4.5, MiniCPM-SALA, AgentCPM-Report, MiniCPM-V-4.6, MiniCPM-V-4.6-Thinking, Nanbeige4.1-3B, Nemotron 3 Nano 4B, DiffusionGemma, DeepSeek-V4-Flash, Command A+, Step 3.7 Flash, Nex-N2-mini, and Nemotron support/frontier entries as runtime, teacher, or helper candidates behind the same strict text/tool-call gates, not automatic promotion targets."
@@ -9,6 +10,69 @@ latest_release_recheck_20260613: "No-download June 13 live refresh found MiniMax
 format_ladder: "RUNTIME_FORMAT_LANES.yaml is authoritative: GGUF is a portability/runtime lane; MLX, PEFT/safetensors, Unsloth, KTransformers, LEAP/LFM, native research runtimes, and hosted APIs remain first-class when they are the stronger path."
 
 candidates:
+  - id: "baselabs/mammoth-1"
+    revision: "858aab610d4d124315ebf72d2f36c5e7341f758f"
+    family: "baselabs-decision"
+    tier: "decision-helper"
+    role: "research-runtime"
+    environment: "specialist-runtime"
+    feasibility: "needs-runtime-proof"
+    parameters: "27B"
+    architecture: "Qwen3.5 with slot_lm decision readout and block-bidirectional full attention"
+    license: "MIT AND Apache-2.0"
+    first_runtime: "Publisher-patched OneJev on CUDA; exact runtime, readout and assets need qualification"
+    first_finetune: "defer until the task baseline and native runtime are qualified"
+    inference_protocol: "systemone"
+    decision_types: ["choice", "noul", "score"]
+    generation_supported: false
+    max_input_tokens: 16384
+    trial_plan: "conductor/tracks/decision-model-trials_20261216/plan.md"
+    source: "https://huggingface.co/baselabs/mammoth-1/blob/858aab610d4d124315ebf72d2f36c5e7341f758f/README.md"
+    catalogue: "https://github.com/edithatogo/models_lang/blob/6282148d545656a55f91b1c610e31f6bec6339fb/catalog/candidates.json"
+    notes: "Requested 2026-12-16 trial candidate for bounded tool selection, routing and escalation. Use native choice/noul/score, including vision only after separate task qualification. The hosted Baseten latest alias is distinct from this local pin. Preserve both MIT and Apache-2.0 terms; calibration and hardware fit remain unmeasured."
+
+  - id: "baselabs/elephant-1"
+    revision: "2e80345f1e41b2c1eaff8ae2538c0ac657210c44"
+    family: "baselabs-decision"
+    tier: "decision-helper"
+    role: "research-runtime"
+    environment: "specialist-runtime"
+    feasibility: "needs-runtime-proof"
+    parameters: "9B"
+    architecture: "Qwen3.5 with slot_lm decision readout and block-bidirectional full attention"
+    license: "MIT AND Apache-2.0"
+    first_runtime: "Publisher-patched OneJev on CUDA; exact runtime, readout and assets need qualification"
+    first_finetune: "defer until the task baseline and native runtime are qualified"
+    inference_protocol: "systemone"
+    decision_types: ["choice", "noul", "score"]
+    generation_supported: false
+    max_input_tokens: 16384
+    trial_plan: "conductor/tracks/decision-model-trials_20261216/plan.md"
+    source: "https://huggingface.co/baselabs/elephant-1/blob/2e80345f1e41b2c1eaff8ae2538c0ac657210c44/README.md"
+    catalogue: "https://github.com/edithatogo/models_lang/blob/6282148d545656a55f91b1c610e31f6bec6339fb/catalog/candidates.json"
+    notes: "Requested 2026-12-16 trial candidate for bounded tool selection, routing and escalation. Use native choice/noul/score, including vision only after separate task qualification. The hosted Baseten latest alias is distinct from this local pin. Preserve both MIT and Apache-2.0 terms; calibration and hardware fit remain unmeasured."
+
+  - id: "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+    revision: "23d5cfcfa6df559b92b1d4be81c7d980055f829e"
+    family: "nemotron-decision"
+    tier: "decision-helper"
+    role: "research-runtime"
+    environment: "specialist-runtime"
+    feasibility: "needs-runtime-proof"
+    parameters: "8B (8.49B actual)"
+    architecture: "Ministral 3 dense Transformer with NemotronForDecision readout"
+    license: "OpenMDW-1.1"
+    first_runtime: "Native decision pipeline on NVIDIA Ampere+; pinned Transformers/vLLM/SGLang route needs qualification"
+    first_finetune: "defer until the task baseline and native runtime are qualified"
+    inference_protocol: "systemone"
+    decision_types: ["choice", "noul", "score"]
+    generation_supported: false
+    max_input_tokens: 131072
+    trial_plan: "conductor/tracks/decision-model-trials_20261216/plan.md"
+    source: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md"
+    catalogue: "https://github.com/edithatogo/models_lang/blob/6282148d545656a55f91b1c610e31f6bec6339fb/catalog/candidates.json"
+    notes: "Requested 2026-12-16 trial candidate for bounded tool selection, routing and escalation. Use BF16 and state_sees_own_question first; throughput layout and NVFP4 need separate conditions. Text-only decisions; confidence is not calibrated probability of correctness. No runtime, hardware or task qualification claimed."
+
   - id: Qwen/Qwen3.6-35B-A3B
     family: qwen
     tier: frontier-runtime

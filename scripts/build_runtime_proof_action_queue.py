@@ -54,6 +54,14 @@ def normalize(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+def display_path(path: Path) -> str:
+    """Keep generated source references reproducible across checkout locations."""
+    try:
+        return str(path.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def parameter_size_bucket(parameters: str) -> tuple[int, str]:
     text = parameters.lower()
     numbers = [float(match) for match in re.findall(r"(\d+(?:\.\d+)?)\s*b", text)]
@@ -102,6 +110,8 @@ def lane_for(item: dict[str, Any], coverage_state: str, blocked_reason: str) -> 
     ).lower()
     if role == "watchlist" or feasibility in {"speculative", "hosted-preview-only"}:
         return "watchlist"
+    if item.get("inference_protocol") == "systemone":
+        return "decision-runtime-proof"
     if role == "retrieval" or any(keyword in searchable for keyword in SUPPORT_KEYWORDS):
         return "support-model-proof"
     if (
@@ -131,6 +141,16 @@ def next_command(item: dict[str, Any], lane: str) -> str:
         for key in ("id", "family", "tier", "role", "architecture", "first_runtime", "notes")
     ).lower()
     slug = normalize(model_id)
+    if item.get("inference_protocol") == "systemone":
+        return "\n".join(
+            [
+                "source scripts/env.sh",
+                "./.venv/bin/python scripts/check_model_candidates.py --schema-only",
+                f"# Native decision candidate: {model_id}@{item.get('revision', '<unresolved>')}",
+                "# Follow conductor/tracks/decision-model-trials_20261216/plan.md.",
+                "# Qualify the native /v1/systemone runtime before a bounded decision trial.",
+            ]
+        )
     if lane == "support-model-proof":
         if "jina" in searchable and "mlx" in searchable:
             task_type = "text-matching" if "text-matching" in searchable else "retrieval"
@@ -268,6 +288,7 @@ def priority_for(item: dict[str, Any], lane: str, coverage_state: str, blocked_r
         "runtime-support-upgrade": 4,
         "cloud-teacher-proof": 5,
         "specialist-runtime-proof": 6,
+        "decision-runtime-proof": 6,
         "watchlist": 8,
         "deferred": 9,
     }.get(lane, 9)
@@ -301,6 +322,13 @@ def build_queue(candidates: list[dict[str, Any]], coverage_rows: list[dict[str, 
             "next_command": next_command(item, lane),
             "notes": item.get("notes", ""),
         }
+        if item.get("inference_protocol") == "systemone":
+            row["inference_protocol"] = "systemone"
+            row["revision"] = item.get("revision", "")
+            row["trial_plan"] = item.get("trial_plan", "")
+            row["catalogue"] = item.get("catalogue", "")
+            row["qualification_status"] = "needs-native-decision-runtime-proof"
+            row["execution_enabled"] = False
         rows.append(row)
     rows.sort(key=lambda row: priority_for(row, str(row["lane"]), str(row["coverage_state"]), str(row["blocked_reason"])))
     return rows
@@ -389,8 +417,8 @@ def main() -> int:
     payload = {
         "run_id": run_id,
         "created_at": created_at,
-        "source_candidates": str(args.candidates),
-        "source_coverage": str(args.coverage),
+        "source_candidates": display_path(args.candidates),
+        "source_coverage": display_path(args.coverage),
         "rows": rows,
     }
     args.output_stem.parent.mkdir(parents=True, exist_ok=True)

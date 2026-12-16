@@ -1,5 +1,10 @@
 # Tracks
 
+## [~] Track: Native Decision Model Trials
+*Link: [./tracks/decision-model-trials_20261216/](./tracks/decision-model-trials_20261216/)*
+
+---
+
 Repository hygiene and submodule pointer policy live in [REPO_MAINTENANCE.md](../REPO_MAINTENANCE.md) and [HANDOFF.md](../HANDOFF.md). Keep this registry focused on track status only.
 Each track index should surface its spec, plan, and the hub-level requirements/design/contracts bundle so the full doctrine stays visible from the track entry point.
 
