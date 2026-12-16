@@ -53,6 +53,9 @@ class NativeDecisionTrialTests(unittest.TestCase):
         self.assertEqual(report["coverage"], 2 / 3)
         self.assertEqual(report["deterministic_baseline"]["plan_accuracy"], 1 / 3)
         self.assertFalse(report["inference_executed"])
+        self.assertEqual(report["source_execution_mode"], "replay")
+        self.assertFalse(report["source_inference_executed"])
+        self.assertEqual(report["new_requests"], 0)
         self.assertFalse(report["generation_or_argument_accuracy_measured"])
         self.assertEqual(report["rows"][0]["provider_confidence"], 0.4)
         self.assertEqual(report["rows"][0]["usage"]["output_tokens"], 1)
@@ -97,7 +100,10 @@ class NativeDecisionTrialTests(unittest.TestCase):
             run_path.write_text(json.dumps(run))
             args = ["score", "--bundle", str(frozen), "--run", str(run_path), "--output", str(output)]
             self.assertEqual(main(args), 0)
-            self.assertEqual(json.loads(output.read_text())["all_case_plan_accuracy"], 1)
+            result = json.loads(output.read_text())
+            self.assertEqual(result["all_case_plan_accuracy"], 1)
+            self.assertEqual(result["bundle_sha256"], hashlib.sha256(frozen.read_bytes()).hexdigest())
+            self.assertEqual(result["run_sha256"], hashlib.sha256(run_path.read_bytes()).hexdigest())
             frozen.write_text(json.dumps(bundle))
             with self.assertRaises(SystemExit):
                 main(args[:-1] + [str(root / "tampered.json")])

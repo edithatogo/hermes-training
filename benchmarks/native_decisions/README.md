@@ -34,8 +34,10 @@ No model download, inference service or paid dispatch is added here.
 
 The CLI verifies the actual bundle-file SHA against run provenance, validates
 the full ordered record set through the shared parser, and rebuilds the frozen
-task bundle before scoring. It rejects preflight as measurement. Replay remains
-explicitly replay and cannot establish newly executed inference.
+task bundle before scoring, then records exact bundle and saved-run file hashes.
+It rejects preflight as measurement. Source execution flags are carried separately;
+the scorer itself always records zero new requests and no inference execution.
+Replay remains explicitly replay and cannot establish newly executed inference.
 
 The report preserves every case, missing/error records, probability inventories,
 provider confidence and actual runtime usage counters. Nonzero native output

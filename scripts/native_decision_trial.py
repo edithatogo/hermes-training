@@ -111,7 +111,9 @@ def score_run(bundle, run):
         "schema_version": 1, "evidence_kind": "hermes_native_tool_plan_diagnostic",
         "candidate_id": bundle["candidate_id"], "checkpoint_revision": bundle["checkpoint_revision"],
         "protocol_sha256": bundle["protocol_sha256"], "fixture_sha256": bundle["fixture_sha256"],
-        "execution_mode": checked["execution_mode"], "inference_executed": checked["inference_executed"],
+        "source_execution_mode": checked["execution_mode"],
+        "source_inference_executed": checked["inference_executed"],
+        "inference_executed": False, "new_requests": 0,
         "qualification_status": "unqualified", "independent_holdout": False,
         "generation_or_argument_accuracy_measured": False,
         "cases": denominator, "valid_responses": valid, "failed_responses": denominator - valid,
@@ -147,9 +149,12 @@ def main(argv=None):
         else:
             bundle_raw = args.bundle.read_bytes()
             bundle = decode_object(bundle_raw)
-            run = decode_object(args.run.read_bytes(), maximum_bytes=16 * 1048576)
+            run_raw = args.run.read_bytes()
+            run = decode_object(run_raw, maximum_bytes=16 * 1048576)
             require(as_object(run.get("provenance"), "provenance_required").get("bundle_sha256") == hashlib.sha256(bundle_raw).hexdigest(), "bundle_file_digest_mismatch")
             result = score_run(bundle, run)
+            result["bundle_sha256"] = hashlib.sha256(bundle_raw).hexdigest()
+            result["run_sha256"] = hashlib.sha256(run_raw).hexdigest()
         with args.output.open("x", encoding="utf-8") as handle:
             json.dump(result, handle, ensure_ascii=False, indent=2, allow_nan=False)
             handle.write("\n")
