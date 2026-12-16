@@ -51,12 +51,35 @@ class RuntimeProofActionQueueTests(unittest.TestCase):
         self.assertFalse(row["execution_enabled"])
         self.assertIn("/v1/systemone", row["next_command"])
         self.assertIn(item["revision"], row["next_command"])
-        self.assertIn("scripts/native_decision_trial.py export", row["next_command"])
-        self.assertIn("models_lang_decisions.runner --bundle", row["next_command"])
-        self.assertIn("native-preflight.json", row["next_command"])
+        self.assertIn("gh workflow run decision-model-candidates.yml", row["next_command"])
+        self.assertIn("--repo edithatogo/hermes-training --ref main", row["next_command"])
+        self.assertIn("representative Elephant preflight only", row["next_command"])
+        self.assertIn("free public GPU capacity and quota", row["next_command"])
+        self.assertIn("free-public-decision-runners.md", row["next_command"])
+        self.assertNotIn("--mode live", row["next_command"])
+        self.assertNotIn("$HERMES_EVAL_ROOT", row["next_command"])
         self.assertNotIn("run_local_pilot_benchmark", row["next_command"])
         self.assertNotIn("run_transformers_pilot_benchmark", row["next_command"])
         self.assertNotIn("run_sentence_transformers_embedding_benchmark", row["next_command"])
+
+    def test_native_trial_ignores_paid_and_local_runtime_hints(self) -> None:
+        for environment, runtime in (
+            ("mac-mlx", "local MLX inference"),
+            ("azure-cuda", "paid A100 Job"),
+            ("hosted-api", "https://inference.baseten.co/v1/systemone"),
+        ):
+            with self.subTest(environment=environment):
+                item = candidate(
+                    inference_protocol="systemone", environment=environment,
+                    first_runtime=runtime, revision="a" * 40,
+                )
+                command = next_command(item, "cloud-teacher-proof")
+                self.assertIn("gh workflow run decision-model-candidates.yml", command)
+                self.assertIn("execution stays deferred", command)
+                self.assertIn("no paid or local fallback", command)
+                self.assertNotIn(runtime, command)
+                self.assertNotIn("source scripts/env.sh", command)
+                self.assertNotIn("models_lang_decisions.runner", command)
 
     def test_speculative_decision_candidate_remains_watchlist(self) -> None:
         item = candidate(inference_protocol="systemone", role="watchlist", feasibility="speculative")

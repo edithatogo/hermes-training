@@ -10,6 +10,23 @@
   all-candidate coverage freshness and runtime action-queue freshness locally.
 - [x] Record receiving CI for enrollment in merged PR #15.
 
+## Current execution policy — 16 December 2026
+
+Follow the [free public runner policy](https://github.com/edithatogo/models_lang/blob/main/docs/free-public-decision-runners.md)
+for the three candidates in this track. Use the existing public
+[CPU workflow](../../../.github/workflows/decision-model-candidates.yml) for
+offline checks, all candidate exports and a representative Elephant preflight.
+Native observations require the separately bounded free public operator
+admitted by the shared policy. The prepared paid A100 plan is cancelled; no Job
+was launched. Generic loopback live commands are not this task's dispatch route.
+
+When free GPU hardware, memory or quota is unavailable, record a deferred
+outcome with the immutable candidate, source, protocol, fixture and request
+identities and full planned denominator. Retain actual partial responses,
+failures and unknown outcomes. Do not substitute paid/local/private runners,
+different weights or precision, or extra inference retries. The frozen
+development protocol, shared package pin and historical experiments stay intact.
+
 ## Native runtime proof
 
 - [ ] Prepare reviewed exact asset/runtime manifests on suitable CUDA hardware.
@@ -40,20 +57,21 @@ Base Labs' hosted identifiers are
 `decision-models/baseten-mammoth-27b-latest` and
 `decision-models/baseten-elephant-9b-latest` at
 `https://inference.baseten.co/v1/systemone`. They are mutable provider aliases,
-separate from local checkpoint revisions. Hosted trials require separate
-provider identity, terms and budget records.
+separate from local checkpoint revisions. These identifiers are source context,
+not an approved execution route for the current free-public-only task.
 
-## Offline queue commands
+## Public CPU preflight route
+
+The existing workflow can be dispatched without loading model weights:
 
 ```bash
-source scripts/env.sh
-python3 scripts/check_model_candidates.py --schema-only
-python3 scripts/build_runtime_proof_action_queue.py --output-stem "$HERMES_EVAL_ROOT/decision-candidate-queue"
+gh workflow run decision-model-candidates.yml --repo edithatogo/hermes-training --ref main
 ```
 
 The generated queue performs no inference. The central `models_lang` planner
 resolves cross-repository candidates and task owners. Native inference follows
-the runtime-specific canary requirements above. The existing generic specialist
+the current free public runner policy and runtime-specific canary requirements
+above. The existing generic specialist
 preflight does not inspect these three models and is not used for their proof.
 No Mac/MLX, Ollama, GGUF or free CPU-runner support is inferred.
 

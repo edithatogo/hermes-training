@@ -33,3 +33,7 @@ This trial enrollment does not change ordinary generative defaults.
    A confidence field is not a validated correctness probability.
 6. Review task evidence before promotion. Keep this track open while runtime or
    held-out task evidence is absent.
+7. Apply the [current free public runner policy](https://github.com/edithatogo/models_lang/blob/main/docs/free-public-decision-runners.md)
+   to these three trials. Preserve deferred hardware/quota outcomes and full
+   planned denominators without paid or local fallback. Frozen inputs and
+   historical experiments retain their original identities.
