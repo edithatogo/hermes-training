@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from scripts.build_runtime_proof_action_queue import build_queue, lane_for, next_command
+from scripts.build_runtime_proof_action_queue import ROOT, build_queue, display_path, lane_for, next_command
 
 
 def candidate(**overrides: object) -> dict[str, object]:
@@ -21,6 +21,44 @@ def candidate(**overrides: object) -> dict[str, object]:
 
 
 class RuntimeProofActionQueueTests(unittest.TestCase):
+    def test_queue_source_paths_are_portable(self) -> None:
+        self.assertEqual(display_path(ROOT / "MODEL_CANDIDATES.yaml"), "MODEL_CANDIDATES.yaml")
+
+    def test_native_protocol_overrides_a_stale_generative_lane(self) -> None:
+        item = candidate(inference_protocol="systemone", revision="a" * 40)
+        command = next_command(item, "mac-runtime-proof")
+        self.assertIn("/v1/systemone", command)
+        self.assertNotIn("run_local_pilot_benchmark", command)
+
+    def test_native_decision_contract_precedes_vision_or_embedding_keywords(self) -> None:
+        item = candidate(
+            id="baselabs/elephant-1", role="research-runtime",
+            environment="specialist-runtime", inference_protocol="systemone",
+            notes="Native decisions support vision; this is not an embedding model.",
+        )
+        self.assertEqual(lane_for(item, "needs-benchmark-or-proof", ""), "decision-runtime-proof")
+
+    def test_native_decision_queue_preserves_pin_and_avoids_generative_pilots(self) -> None:
+        item = candidate(
+            id="baselabs/elephant-1", role="research-runtime",
+            environment="specialist-runtime", inference_protocol="systemone",
+            revision="2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+            trial_plan="conductor/tracks/decision-model-trials_20261216/plan.md",
+        )
+        row = build_queue([item], [])[0]
+        self.assertEqual(row["revision"], item["revision"])
+        self.assertEqual(row["inference_protocol"], "systemone")
+        self.assertFalse(row["execution_enabled"])
+        self.assertIn("/v1/systemone", row["next_command"])
+        self.assertIn(item["revision"], row["next_command"])
+        self.assertNotIn("run_local_pilot_benchmark", row["next_command"])
+        self.assertNotIn("run_transformers_pilot_benchmark", row["next_command"])
+        self.assertNotIn("run_sentence_transformers_embedding_benchmark", row["next_command"])
+
+    def test_speculative_decision_candidate_remains_watchlist(self) -> None:
+        item = candidate(inference_protocol="systemone", role="watchlist", feasibility="speculative")
+        self.assertEqual(lane_for(item, "needs-benchmark-or-proof", ""), "watchlist")
+
     def test_runtime_support_blocker_gets_distinct_lane(self) -> None:
         item = candidate()
 

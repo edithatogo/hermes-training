@@ -40,6 +40,7 @@ Purpose: convert the broad Hermes candidate radar into an executable queue. This
 | Lane | Count |
 |---|---:|
 | `cloud-teacher-proof` | 12 |
+| `decision-runtime-proof` | 3 |
 | `mac-runtime-proof` | 39 |
 | `prompt-profile-repair` | 17 |
 | `runtime-support-upgrade` | 9 |

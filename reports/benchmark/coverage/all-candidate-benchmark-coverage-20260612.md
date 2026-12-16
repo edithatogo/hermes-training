@@ -18,7 +18,7 @@ The executable follow-up queue is generated at [`runtime-proof-action-queue-2026
 | Project | Coverage state | Count |
 |---|---|---:|
 | hermes | `benchmarked-not-promoted` | 7 |
-| hermes | `blocked` | 143 |
+| hermes | `blocked` | 146 |
 | hermes | `evidence-present-needs-review` | 2 |
 | hermes | `smoke-or-pilot-only` | 8 |
 | mem0 | `benchmarked-not-necessarily-promoted` | 12 |
@@ -41,6 +41,9 @@ The executable follow-up queue is generated at [`runtime-proof-action-queue-2026
 
 | Project | Candidate | State | Blocked reason | Evidence |
 |---|---|---|---|---|
+| hermes | `baselabs/mammoth-1` | `blocked` | blocked until runtime artifact/load proof exists |  |
+| hermes | `baselabs/elephant-1` | `blocked` | blocked until runtime artifact/load proof exists |  |
+| hermes | `nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16` | `blocked` | blocked until runtime artifact/load proof exists |  |
 | hermes | `Qwen/Qwen3.6-35B-A3B` | `blocked` | blocked by strict Hermes tool-call formatting failure | `reports/runtime/qwen36-35b-a3b-q4-llamacpp-proof-20260525.md` |
 | hermes | `ManiacLabs/Qwen3.6-35B-A3B-2bit-maniac-nonstreaming` | `blocked` | blocked because open local weights or a supported public runtime are not verified | `reports/runtime/qwen36-35b-a3b-maniac-nonstreaming-runtime-missing-20260613.md` |
 | hermes | `ManiacLabs/Qwen3.6-35B-A3B-2bit` | `blocked` | blocked by empty/no-content generation under the strict prompt | `reports/benchmark/local-pilots/maniac-qwen36-35b-a3b-2bit-gguf-llamacpp-strict-bfcl-pilot-20260613.md` |
@@ -191,6 +194,9 @@ The executable follow-up queue is generated at [`runtime-proof-action-queue-2026
 
 | Project | Candidate | Role | Status | Benchmark kind | Coverage | Appropriateness / next gate |
 |---|---|---|---|---|---|---|
+| hermes | `baselabs/mammoth-1` | research-runtime | `needs-runtime-proof` | specialist runtime proof | `blocked` | blocked until runtime artifact/load proof exists |
+| hermes | `baselabs/elephant-1` | research-runtime | `needs-runtime-proof` | specialist runtime proof | `blocked` | blocked until runtime artifact/load proof exists |
+| hermes | `nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16` | research-runtime | `needs-runtime-proof` | specialist runtime proof | `blocked` | blocked until runtime artifact/load proof exists |
 | hermes | `Qwen/Qwen3.6-35B-A3B` | cloud-teacher | `ready` | cloud teacher/runtime smoke plus Hermes strict tool-call sample | `blocked` | blocked by strict Hermes tool-call formatting failure |
 | hermes | `ManiacLabs/Qwen3.6-35B-A3B-2bit-maniac-nonstreaming` | watchlist | `speculative` | watchlist only | `blocked` | blocked because open local weights or a supported public runtime are not verified |
 | hermes | `ManiacLabs/Qwen3.6-35B-A3B-2bit` | local-runtime | `ready` | Hermes strict tool-call, local pilots, runtime smoke, selected lm-eval | `blocked` | blocked by empty/no-content generation under the strict prompt |

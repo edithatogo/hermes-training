@@ -1,0 +1,69 @@
+# Plan: Native Decision Model Trials
+
+## Enrollment
+
+- [x] Verify publisher checkpoint revisions, licences and native contracts.
+- [x] Add the three research-runtime entries to the existing model radar.
+- [x] Route System One entries into a dedicated decision proof queue with pins.
+- [x] Add regressions against accidental chat and embedding routing.
+- [x] Verify 22 focused offline tests, candidate schema, Conductor consistency,
+  all-candidate coverage freshness and runtime action-queue freshness locally.
+- [ ] Record receiving CI.
+
+## Native runtime proof
+
+- [ ] Prepare reviewed exact asset/runtime manifests on suitable CUDA hardware.
+- [ ] Run a bounded native choice/noul/score canary and retain all outcomes.
+- [ ] Compare deterministic and existing model baselines on frozen held-out tasks.
+- [ ] Record review, calibration, resource limits and a promotion decision.
+
+## Invocation requirements
+
+Base Labs' publisher route is OneJev commit
+`81ce62f1597c91e46767d4d02d6ac2e18534fe94` with the checkpoint's `serve.patch`,
+PyTorch 2.8/CUDA 12.8 image and supplied constraints. Preserve native decision
+attention/readouts. Weights alone are about 54.71 GB for Mammoth and 18.82 GB for
+Elephant, with additional runtime memory required.
+
+NVIDIA BF16 uses the native decision pipeline on Ampere or newer hardware and
+needs about 17 GB for weights plus overhead. Start with
+`state_sees_own_question`; the throughput layout is a separate experiment.
+Review custom runtime code at its exact revision. The model limit is 131,072
+tokens per read. Start with a shared 4,096-token text trial cap and respect lower
+serving limits. NVFP4 requires a separate precision/hardware qualification.
+
+Use `/v1/systemone` requests with `state` and named `questions`. SGLang
+`/v1/decisions` has a different schema. Ordinary chat completions and generation
+pilots do not establish native decision behavior.
+
+Base Labs' hosted identifiers are
+`decision-models/baseten-mammoth-27b-latest` and
+`decision-models/baseten-elephant-9b-latest` at
+`https://inference.baseten.co/v1/systemone`. They are mutable provider aliases,
+separate from local checkpoint revisions. Hosted trials require separate
+provider identity, terms and budget records.
+
+## Offline queue commands
+
+```bash
+source scripts/env.sh
+python3 scripts/check_model_candidates.py --schema-only
+python3 scripts/build_runtime_proof_action_queue.py --output-stem "$HERMES_EVAL_ROOT/decision-candidate-queue"
+```
+
+The generated queue performs no inference. The central `models_lang` planner
+resolves cross-repository candidates and task owners. Native inference follows
+the runtime-specific canary requirements above. The existing generic specialist
+preflight does not inspect these three models and is not used for their proof.
+No Mac/MLX, Ollama, GGUF or free CPU-runner support is inferred.
+
+## Validation scope
+
+The focused offline checks pass in a standard Python environment with PyYAML.
+The complete hub readiness check was also attempted; it remains unsuccessful
+because this checkout lacks the existing MLX/runtime dependencies, child model
+repositories and external storage artifacts required by other tracks. That
+result is not evidence of model runtime readiness. Generated coverage reports
+retain their original report identifiers and timestamps for deterministic
+regeneration; the three additions remain explicitly blocked on native runtime
+proof. No weights, inference or paid services were used during enrollment.

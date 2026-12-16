@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 from typing import Any
 
 import yaml
-from huggingface_hub import HfApi
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +77,11 @@ def validate_entry(item: dict[str, Any]) -> list[str]:
         errors.append(f"{repo_id}: watchlist entries must be speculative")
     if environment == "retrieval" and role != "retrieval":
         errors.append(f"{repo_id}: retrieval environment requires retrieval role")
+    if item.get("inference_protocol") == "systemone":
+        if not re.fullmatch(r"[0-9a-f]{40}", str(item.get("revision", ""))):
+            errors.append(f"{repo_id}: native decision candidate requires an immutable revision")
+        if environment != "specialist-runtime":
+            errors.append(f"{repo_id}: native decision candidate requires specialist-runtime")
     return errors
 
 
@@ -95,7 +100,11 @@ def main() -> int:
         print("schema: candidates must be a list")
         return 1
 
-    api = None if args.schema_only else HfApi()
+    api = None
+    if not args.schema_only:
+        from huggingface_hub import HfApi
+
+        api = HfApi()
     failed = False
 
     for item in candidates:

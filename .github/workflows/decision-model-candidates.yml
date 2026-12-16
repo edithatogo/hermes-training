@@ -1,0 +1,55 @@
+name: Decision model candidates
+
+on:
+  pull_request:
+    paths:
+      - 'MODEL_CANDIDATES.yaml'
+      - 'scripts/check_model_candidates.py'
+      - 'scripts/build_runtime_proof_action_queue.py'
+      - 'scripts/validate_runtime_proof_action_queue.py'
+      - 'scripts/build_all_candidate_benchmark_coverage.py'
+      - 'scripts/validate_all_candidate_benchmark_coverage.py'
+      - 'tests/test_check_model_candidates.py'
+      - 'tests/test_build_runtime_proof_action_queue.py'
+      - 'reports/benchmark/coverage/runtime-proof-action-queue-20260613.*'
+      - 'reports/benchmark/coverage/all-candidate-benchmark-coverage-20260612.*'
+      - 'conductor/tracks/decision-model-trials_20261216/**'
+      - '.github/workflows/decision-model-candidates.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'MODEL_CANDIDATES.yaml'
+      - 'scripts/check_model_candidates.py'
+      - 'scripts/build_runtime_proof_action_queue.py'
+      - 'scripts/validate_runtime_proof_action_queue.py'
+      - 'scripts/build_all_candidate_benchmark_coverage.py'
+      - 'scripts/validate_all_candidate_benchmark_coverage.py'
+      - 'tests/test_check_model_candidates.py'
+      - 'tests/test_build_runtime_proof_action_queue.py'
+      - 'reports/benchmark/coverage/runtime-proof-action-queue-20260613.*'
+      - 'reports/benchmark/coverage/all-candidate-benchmark-coverage-20260612.*'
+      - 'conductor/tracks/decision-model-trials_20261216/**'
+      - '.github/workflows/decision-model-candidates.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-candidate-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the existing YAML parser dependency
+        run: python3 -m pip install pyyaml
+      - name: Check native decision registration and queue routing
+        run: |
+          python3 -m unittest discover -s tests -p test_check_model_candidates.py -v
+          python3 -m unittest discover -s tests -p test_build_runtime_proof_action_queue.py -v
+          python3 scripts/check_model_candidates.py --schema-only
+          python3 scripts/check_conductor_track_consistency.py
+          python3 scripts/validate_all_candidate_benchmark_coverage.py
+          python3 scripts/validate_runtime_proof_action_queue.py
