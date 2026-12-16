@@ -11,9 +11,34 @@ multi-tool case offers the allowed tool combinations as distinct choices.
 Labels are derived from the existing pilot and frozen explicitly; no independent
 holdout or clinical qualification is claimed. The comparator always escalates.
 
+## Current execution policy — 16 December 2026
+
+The current Mammoth 27B, Elephant 9B and Nemotron 3.5 Decision 8B task uses
+**only free public runners**, under the
+[shared execution policy](https://github.com/edithatogo/models_lang/blob/main/docs/free-public-decision-runners.md).
+Run export, preflight and replay checks on this public repository's standard
+GitHub-hosted CPU workflow. Native observations require the separately bounded
+free public operator admitted by that policy; the generic shared recorder's
+loopback live mode is not this task's dispatch route. Centrally retained public
+ZeroGPU observations remain separate from this consumer's results.
+
+If suitable free GPU hardware, memory or quota is unavailable, retain a deferred
+outcome with the exact candidate/checkpoint, source, protocol, fixture and
+request identities, the planned case denominator and the resource/quota reason.
+Preserve actual partial responses and failures; distinguish unattempted calls
+from calls whose outcome is unknown. Do not label deferred or replay evidence
+as fresh inference. There is no fallback to paid Jobs, larger billed runners,
+paid provider aliases, private/self-hosted runners or local model execution.
+
+This is a current orchestration restriction. Existing frozen protocols, fixtures,
+request hashes, shared contract pins and historical experiments remain intact.
+Source, rights, runtime and task-qualification gates still apply.
+
 ## Export and record
 
-Install the optional dependency in the existing isolated Python environment:
+The existing public [CPU workflow](../../.github/workflows/decision-model-candidates.yml)
+checks all candidate exports and a representative Elephant preflight. These are
+its offline steps, using the existing optional dependency:
 
     python -m pip install -r requirements-decision-trials.txt
     python scripts/native_decision_trial.py export --model baselabs/elephant-1 --output bundle.json
@@ -23,10 +48,10 @@ The shared package is pinned to models_lang commit
 ae72bcc2c39e2ea91319af5b11e29d69547ec987 (merged PR #17). Repeat export for
 baselabs/mammoth-1 or nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16.
 
-Use the shared native recorder for an independently admitted local runtime.
-Its live mode requires asset/runtime/licence/hardware evidence. Check the
-complete tokenizer input against the 4,096-token protocol limit before calls.
-No model download, inference service or paid dispatch is added here.
+For any separately admitted free public native trial, retain exact
+asset/runtime/licence/hardware evidence and check the complete tokenizer input
+against the 4,096-token protocol limit before calls. The commands above do not
+launch that trial.
 
 ## Score a saved run
 

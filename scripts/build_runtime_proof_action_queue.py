@@ -145,14 +145,13 @@ def next_command(item: dict[str, Any], lane: str) -> str:
     if item.get("inference_protocol") == "systemone":
         return "\n".join(
             [
-                "source scripts/env.sh",
-                "./.venv/bin/python -m pip install --no-deps -r requirements-decision-trials.txt",
-                "./.venv/bin/python scripts/check_model_candidates.py --schema-only",
                 f"# Native decision candidate: {model_id}@{item.get('revision', '<unresolved>')}",
-                f'./.venv/bin/python scripts/native_decision_trial.py export --model {shlex.quote(model_id)} --output "$HERMES_EVAL_ROOT/{slug}-native-bundle.json"',
-                f'./.venv/bin/python -m models_lang_decisions.runner --bundle "$HERMES_EVAL_ROOT/{slug}-native-bundle.json" --output "$HERMES_EVAL_ROOT/{slug}-native-preflight.json"',
+                "# Free public CPU workflow: offline contracts and representative Elephant preflight only.",
+                "gh workflow run decision-model-candidates.yml --repo edithatogo/hermes-training --ref main",
+                "# Native /v1/systemone execution stays deferred until eligible free public GPU capacity and quota are verified.",
+                "# Retain full planned denominators and hardware/quota reasons; no paid or local fallback.",
+                "# Policy: https://github.com/edithatogo/models_lang/blob/main/docs/free-public-decision-runners.md",
                 "# Follow conductor/tracks/decision-model-trials_20261216/plan.md.",
-                "# Qualify the native /v1/systemone runtime before a bounded decision trial.",
             ]
         )
     if lane == "support-model-proof":
