@@ -615,3 +615,17 @@ Current gaps:
 - `FRAMEWORKS.md`
 - `RUNTIME_TARGETS.md`
 - `NEW_MODEL_WORKFLOW.md`
+
+## 2026-11-29 shared-source review candidate
+
+The [shared pipeline track](conductor/tracks/shared-pipeline_20261129/index.md) owns
+only helper extraction and consumer compatibility candidates. Hub baseline is
+efcc3bc63b9ed75e80c659ac3c81bf6e40b4fb5c. Accepted gitlinks remain Gemma
+ea90718581e187f5e0346dd56873f0d1621d118b, LFM2
+d6a3fc72775871b769160198628c46df266461d1, and Ollama
+c740e96cb1c6b0fe6be74339c5d9453672df22d5. Standalone candidate lab checkouts
+started at their current remote main heads recorded in the track; no nested
+working tree or accepted pointer is staged. Source dependency commits may be
+reviewed before consumer candidates; this does not perform pointer promotion.
+Execution environment loss prevents final-head/installed/native qualification.
+See evidence.md for the earlier local tests and the fresh checks still required.
