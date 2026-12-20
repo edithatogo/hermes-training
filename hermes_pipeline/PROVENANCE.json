@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scope": "Existing shared source helpers only; no datasets, model weights, benchmark inputs or publication permission are transferred.",
+  "sources": [
+    {
+      "repository": "https://github.com/edithatogo/hermes-gemma-lab",
+      "commit": "9bbcd5203513a07c1947174c98f79bbe981ae4e3"
+    },
+    {
+      "repository": "https://github.com/edithatogo/hermes-lfm2-lab",
+      "commit": "84191d4cdb09bde28abbad3a691a5db962f4a959"
+    }
+  ],
+  "identical_files": [
+    {
+      "path": "scripts/bakeoff.py",
+      "sha256": "2480e306632d312aef03e0a8c53b96c88ac2ffe56fb3b73051b0ea29e7afdb4f",
+      "git_blob": "def459afdcc990c6bb7bcc4ab419de413987f652"
+    },
+    {
+      "path": "scripts/build_dataset.py",
+      "sha256": "d7dde08f68b52ef2c7815c412994f29b4bdb194fc9d9b79587721270bb2e0909",
+      "git_blob": "9c1c9ead5fda7a46bd0260ab8bfca61266d8c9d0"
+    },
+    {
+      "path": "scripts/compare.py",
+      "sha256": "378aa0fad34dada58e207b0d868e2bde3a9fc59d30bf9efbb842589a968baa89",
+      "git_blob": "e40b5c371e0fa7228023cffefd405ed0acff6a96"
+    },
+    {
+      "path": "scripts/download_hermes_dataset.py",
+      "sha256": "74a1aed3f8a02caecbef98df10b1d8ec3edd8ec07a9219d85c6aeed9315b8e8d",
+      "git_blob": "10aa6850f402290296f00a837800f8664982adbd"
+    },
+    {
+      "path": "scripts/train.py",
+      "sha256": "1c64044d29f1ff2140b922b4269e339f7948b7a2bcc44f86c35f51fb64af8547",
+      "git_blob": "6f472cf2abd89608752ac14d2a259ba27cbb3eea"
+    },
+    {
+      "path": "scripts/run_train.sh",
+      "sha256": "bc836631c83b1ea657b46b09d32263e0c49ff66ec047f8b197048bf6ca0f8659",
+      "git_blob": "cfb9ab373ec435f9db49420c7bfed4f1a25f589c"
+    }
+  ],
+  "licensing": "No root source licence was declared in either inspected donor tree. This extraction preserves provenance and makes no new licence or third-party redistribution claim; registry publication remains held pending the owner licence decision."
+}
